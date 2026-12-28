@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Daily US market updates. Pre-market watchlist and key levels, before the bell.">
+<meta name="theme-color" content="#060b14">
+<title>Before the Bell | Daily US Market Updates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060b14; --ink:#ece9e2; --muted:#9aa4b5; --faint:#626d80;
+    --line:rgba(236,233,226,.14); --gold:#c3a35f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(900px 520px at 50% -10%, rgba(195,163,95,.10), transparent 60%),
+      radial-gradient(700px 500px at 50% 115%, rgba(37,74,140,.16), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Manrope",-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;min-height:100svh;
+  }
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px clamp(20px,5vw,56px);
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);
+  }
+  main{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px 20px 40px;max-width:880px;margin:0 auto;width:100%;
+  }
+  .avatar{
+    width:104px;height:104px;border-radius:50%;
+    border:1px solid rgba(195,163,95,.65);
+    outline:1px solid var(--line);outline-offset:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-size:46px;color:var(--ink);
+    background:rgba(255,255,255,.03);overflow:hidden;margin-bottom:26px;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:none}
+  h1.name{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(44px,8vw,64px);line-height:1}
+  .role{margin-top:14px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+  .rule{width:44px;height:1px;background:var(--gold);margin:30px auto}
+  h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,6.2vw,54px);line-height:1.08;white-space:normal}
+  .sub{margin-top:18px;color:var(--muted);font-size:16px;line-height:1.65;max-width:520px}
+  .points{
+    display:flex;gap:0;margin-top:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .points div{padding:16px 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .points div+div{border-left:1px solid var(--line)}
+  .lead{margin-top:34px;color:var(--muted);font-size:15px}
+  .brief{list-style:none;margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+  .brief li{padding:11px 18px;color:var(--ink);font-size:16px}
+  .brief li+li{border-top:1px solid rgba(236,233,226,.07)}
+  .edu{margin-top:26px;color:var(--faint);font-size:13px;line-height:1.7}
+  .want{margin-top:30px;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.25}
+  .want span{font-family:"Manrope",sans-serif;font-size:15px;color:var(--muted)}
+  .cta{
+    margin-top:22px;display:flex;width:100%;max-width:520px;justify-content:center;align-items:center;gap:12px;box-sizing:border-box;
+    background:#f2efe8;color:#0a1220;text-decoration:none;
+    font-weight:700;font-size:17px;padding:18px 38px;border-radius:999px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 12px 36px rgba(0,0,0,.45);
+  }
+  .cta:hover{transform:translateY(-1px)}
+  .cta svg{width:30px;height:30px;fill:#1faa55;flex:none}
+  .tap{margin-top:16px;color:var(--faint);font-size:13px}
+  .number{margin-top:6px;color:var(--muted);font-size:14px;letter-spacing:.08em;text-decoration:none}
+  .team{margin-top:16px;color:var(--muted);font-size:13px;line-height:1.7}
+  .sample-tag span{float:right;color:var(--faint)}
+  .sample{margin-top:34px;width:100%;text-align:left;border:1px solid rgba(195,163,95,.35);
+    border-radius:16px;padding:20px 22px;background:rgba(236,233,226,.04)}
+  .sample-tag{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+  .sample p{margin-top:12px;font-size:14px;line-height:1.9;color:#d8d4ca}
+  .sample span{color:var(--muted)}
+  .score{margin-top:34px;width:100%;border:1px solid rgba(195,163,95,.35);border-radius:20px;padding:26px 22px;background:rgba(236,233,226,.04)}
+  .score-tag{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+  .score-title{margin-top:14px;font-size:44px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+  .score-title span{color:#2ee082}
+  .score-sub{margin-top:10px;color:var(--muted);font-size:14px}
+  .row{display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px 18px;border:1px solid rgba(236,233,226,.12);border-radius:16px;background:rgba(255,255,255,.04);text-align:left}
+  .row b{font-size:20px;min-width:34px}
+  .row i{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .row em{display:block;height:100%;border-radius:99px;background:#2ee082}
+  .row strong{font-size:28px;color:#2ee082}
+  .row .prog{margin-left:auto;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+  .wa-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:18px auto 2px;border-radius:50%;background:transparent;transition:transform .2s}
+  .wa-icon:hover{transform:translateY(-2px) scale(1.04)}
+  .wa-icon svg{width:34px;height:34px;fill:#25d366}
+  .icon-row{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+  .icon-row .wa-icon{margin:0}
+  .x-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;transition:transform .2s}
+  .x-icon:hover{transform:translateY(-2px) scale(1.04)}
+  .x-icon svg{width:30px;height:30px;fill:#ece9e2}
+  .cta-x{margin-top:14px;background:#f2efe8;color:#0a1220;border:1px solid #f2efe8}
+  .cta-x svg{width:26px;height:26px;fill:#0a1220}
+.how{margin-top:28px;color:var(--gold);font-weight:700;font-size:17px}
+  .steps{width:100%;max-width:900px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .step{display:flex;gap:16px;align-items:center;text-align:left;border:1px solid rgba(236,233,226,.14);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.03)}
+  .step span{flex:none;width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:19px}
+  .step b{font-size:17px}.step p{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.5}
+  .members{margin-top:28px;color:var(--gold);font-weight:800;font-size:22px}
+.sticky-cta{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;display:flex;justify-content:center;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:17px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+  .sticky-cta svg{width:28px;height:28px;fill:#fff}
+  body{padding-bottom:96px}
+.contact{color:var(--ink);text-decoration:none;border:1px solid rgba(195,163,95,.7);padding:9px 18px;border-radius:999px;letter-spacing:.18em}
+  .contact:hover{background:rgba(195,163,95,.15)}
+  footer{
+    padding:20px;text-align:center;color:var(--faint);font-size:11px;letter-spacing:.12em;
+  }
+  /* owner edit panel: only with ?edit=1 */
+  #edit{display:none;width:100%;max-width:520px;margin-top:36px;text-align:left;
+    border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(255,255,255,.03)}
+  #edit.show{display:block}
+  #edit h3{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  #edit label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}
+  #edit input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+    background:#0a1220;color:var(--ink);font-size:15px}
+  #edit button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:999px;
+    background:var(--gold);color:#14100a;font-weight:700;font-size:15px;cursor:pointer}
+  #edit .hint{margin-top:10px;font-size:12px;color:var(--faint);line-height:1.6}
+  @media (max-width:560px){
+    header{padding:16px 18px;font-size:9px;letter-spacing:.18em}
+    main{padding:10px 18px 28px}
+    .avatar{width:82px;height:82px;margin-bottom:16px}
+    .avatar svg{width:56px;height:56px}
+    h1.name{font-size:40px}
+    .role{margin-top:10px;font-size:10px}
+    .rule{margin:18px auto}
+    h2{font-size:36px}
+    .sub{margin-top:10px;font-size:14px}
+    .lead{margin-top:22px}
+    .brief{margin-top:12px}
+    .brief li{padding:9px 10px;font-size:15px}
+    .edu{margin-top:18px;font-size:12px}
+    .want{margin-top:20px;font-size:26px}
+    .cta{width:100%;justify-content:center;margin-top:16px;padding:16px 20px}
+  }
+@media (max-width:560px){
+    header{display:none}
+    main{padding:14px 14px 20px;justify-content:flex-start}
+    .avatar{width:58px;height:58px;margin-bottom:8px}.avatar svg{width:42px;height:42px}
+    h1.name{font-size:32px}.role{margin-top:6px}
+    .rule{display:none}
+    h2{font-size:25px;margin-top:14px}
+    .sub{font-size:13px;margin-top:8px}
+    .how{margin-top:16px;font-size:15px}
+    .steps{gap:8px;margin-top:10px}
+    .step{padding:10px;gap:8px;border-radius:12px}
+    .step span{width:30px;height:30px;font-size:15px}
+    .step b{font-size:14px}.step p{font-size:11px}
+    .members{margin-top:16px;font-size:18px}
+    .icon-row{margin-top:10px}.wa-icon{width:32px;height:32px}.wa-icon svg{width:28px;height:28px}
+    .cta{margin-top:8px;padding:14px 16px;font-size:16px}
+    .edu{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span>Pre-Market Brief</span>
+  <a class="contact" href="https://wa.me/14805298754?text=Hi%2C%20I%27d%20like%20to%20get%20your%20daily%20market%20updates." target="_blank" rel="noopener">Contact Us</a>
+</header>
+
+<main>
+  <div class="avatar"><svg id="logo" width="72" height="72" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="20" r="3" fill="#c3a35f"/><path d="M42 23c-9 0-15 7-15 17 0 7-2 10-5 13h40c-3-3-5-6-5-13 0-10-6-17-15-17z" fill="none" stroke="#ece9e2" stroke-width="2.6" stroke-linejoin="round"/><path d="M34 60a8 8 0 0 0 16 0" fill="none" stroke="#c3a35f" stroke-width="2.6" stroke-linecap="round"/></svg><span id="initial" style="display:none">B</span><img id="photo" alt=""></div>
+  <h1 class="name" id="name">Before the Bell</h1>
+  <div class="role">Institutional Research</div>
+  
+  <div class="rule"></div>
+
+  <h2>Daily technical analysis.<br>Clear levels. No noise.</h2>
+  <p class="sub">Fresh stock views, shared every day.</p>
+  <p class="how">How we analyze every stock:</p>
+  <div class="steps">
+    <div class="step"><span>1</span><div><b>Structure first</b><p>Trend, pattern and where price sits in the cycle.</p></div></div>
+    <div class="step"><span>2</span><div><b>Key levels</b><p>Support, resistance and Fibonacci zones.</p></div></div>
+    <div class="step"><span>3</span><div><b>Roadmap</b><p>Targets above, invalidation below. No guessing.</p></div></div>
+    <div class="step"><span>4</span><div><b>Risk defined</b><p>Every idea has a line where we are wrong.</p></div></div>
+  </div>
+  <p class="members">500+ members already inside</p>
+  <p class="sub">Join the community and get our free technical analysis pack on WhatsApp.</p>
+
+
+
+
+
+  <div class="icon-row">
+  <a class="wa-icon" href="https://wa.me/14805298754?text=Hi%2C%20I%27d%20like%20to%20get%20your%20daily%20market%20updates." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.3.9.9-3.2-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.9 9.6 10.4 5.2 16 5.2s10.1 4.4 10.1 9.7S21.6 24.7 16 24.7zm5.5-7.2c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg></a>
+  </div>
+  <a class="cta" href="https://wa.me/14805298754?text=Hi%2C%20I%27d%20like%20to%20get%20your%20daily%20market%20updates." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.3.9.9-3.2-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.9 9.6 10.4 5.2 16 5.2s10.1 4.4 10.1 9.7S21.6 24.7 16 24.7zm5.5-7.2c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+    Get free access on WhatsApp
+  </a>
+  
+  <a class="number" href="https://wa.me/14805298754" target="_blank" rel="noopener">+1 480 529 8754</a>
+  <p class="edu">Education only — not investment advice.</p>
+  <form name="whatsapp-clicks" method="POST" data-netlify="true" hidden>
+    <input type="hidden" name="form-name" value="whatsapp-clicks">
+    <input type="text" name="event">
+    <input type="text" name="source">
+  </form>
+</main>
+
+<footer>Before the Bell · Daily US Market Updates</footer>
+
+<script>
+  var q = new URLSearchParams(location.search);
+  var brandName = q.get('name'), avatar = q.get('avatar');
+  if (brandName) {
+    document.getElementById('name').textContent = brandName;
+    document.getElementById('initial').textContent = brandName.trim().charAt(0).toUpperCase();
+    document.title = brandName + ' | Daily US Market Updates';
+  }
+  function showPhoto(src){
+    var img = document.getElementById('photo');
+    img.src = src; img.style.display = 'block';
+    document.getElementById('initial').style.display = 'none'; document.getElementById('logo').style.display = 'none';
+  }
+  if (avatar) showPhoto(avatar);
+
+
+</script>
+<script>
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var d=new URLSearchParams();
+    d.append('form-name','whatsapp-clicks');
+    d.append('event','whatsapp_click');
+    d.append('source',document.referrer||'direct');
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString(),keepalive:true}).catch(function(){});
+  });
+});
+</script>
+</body>
+</html>
